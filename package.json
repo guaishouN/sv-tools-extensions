@@ -32,7 +32,7 @@
       "smgc": [
         {
           "id": "smgc.view",
-          "name": "SMGC Portal"
+          "name": "SMGC"
         }
       ]
     },
@@ -60,5 +60,8 @@
     "eslint": "^9.39.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.48.1"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
   }
 }
