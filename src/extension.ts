@@ -5,16 +5,16 @@ import * as path from 'path';
 export function activate(context: vscode.ExtensionContext) {
 
   const portal = vscode.commands.registerCommand('desaysv-smgc.opensmgc', () => {
-        startSMGCWebServer(context);
-        openSMGC();
+    openWebview('http://www.desaysz.site:3000/');
   });
 
   const toolA = vscode.commands.registerCommand('desaysv-smgc.toolA', () => {
     openWebview('https://example.com/toolB');
   });
 
-  const toolB = vscode.commands.registerCommand('desaysv-smgc.toolB', () => {
-    openWebview('https://example.com/toolB');
+  const toolB = vscode.commands.registerCommand('desaysv-smgc.toolB', () => {    
+        startSMGCWebServer(context);
+        openSMGC();
   });
 
   context.subscriptions.push(portal, toolA, toolB);
@@ -41,8 +41,9 @@ function startSMGCWebServer(context: vscode.ExtensionContext) {
     const serverPath = path.join(context.extensionPath, 'server.js');
     const distPath = path.join(context.extensionPath, 'web', 'dist');
 
+    const nodePath = process.execPath;
     webServer = spawn(
-        'node',
+        nodePath,
         [serverPath, distPath],
         {
             shell: true,
@@ -100,7 +101,7 @@ function openWebview(url: string) {
     <!DOCTYPE html>
     <html>
       <body style="margin:0;padding:0;">
-        <iframe src="${url}" style="width:100%;height:100vh;border:none;"></iframe>
+        <iframe src="${url}" style="width:100vw;height:100vh;border:none;"></iframe>
       </body>
     </html>
   `;

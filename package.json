@@ -2,7 +2,7 @@
   "name": "desaysv-smgc",
   "displayName": "SMGC",
   "description": "基于SOA的高效建模工具,支持AP与CP端的SOMEIP建模、代码生成、集成、测试全链路开发的工具工具链",
-  "version": "0.0.1",
+  "version": "0.0.6",
   "publisher": "DESAYSV",
   "engines": {
     "vscode": "^1.106.0"
