@@ -5,19 +5,35 @@ import * as path from 'path';
 export function activate(context: vscode.ExtensionContext) {
 
   const portal = vscode.commands.registerCommand('desaysv-smgc.opensmgc', () => {
-    openWebview('http://www.desaysz.site:3000/');
+    openWebview("SMGC", 'http://www.desaysz.site:3000/');
   });
 
   const toolA = vscode.commands.registerCommand('desaysv-smgc.toolA', () => {
-    openWebview('https://example.com/toolB');
+    openWebview("SMGC", 'http://www.desaysz.site:3000/');
   });
 
-  const toolB = vscode.commands.registerCommand('desaysv-smgc.toolB', () => {    
+  const toolB = vscode.commands.registerCommand( 'desaysv-smgc.toolB', () => {    
         startSMGCWebServer(context);
         openSMGC();
   });
 
-  context.subscriptions.push(portal, toolA, toolB);
+  const openFoss = vscode.commands.registerCommand('desaysv-smgc.openFoss', () => {
+    openWebview("FOSS校验",'http://182.254.228.93:10020/component-validation-dashboard_noleftbar');
+  });
+    const fossImport = vscode.commands.registerCommand('desaysv-smgc.fossImport', () => {
+    openWebview("FOSS导入",'http://182.254.228.93:10020/my-projects');
+  });
+
+    const fossExport = vscode.commands.registerCommand('desaysv-smgc.fossExport', () => {
+    openWebview("FOSS导出",'http://182.254.228.93:10020/pending-tasks');
+  });
+
+      const fossHome = vscode.commands.registerCommand('desaysv-smgc.fossHome', () => {
+    openWebview("FOSS导出",'http://182.254.228.93:10020/home');
+  });
+
+
+  context.subscriptions.push(portal, toolA, toolB, openFoss, fossImport, fossExport, fossHome);
     context.subscriptions.push({
     dispose: () => {
       stopSMGCWebServer();
@@ -90,10 +106,11 @@ function openSMGC() {
 }
 
 
-function openWebview(url: string) {
+
+function openWebview(title:string, url: string) {
   const panel = vscode.window.createWebviewPanel(
     'smgcWeb',
-    'SMGC Web',
+    title,
     vscode.ViewColumn.One,
     { enableScripts: true }
   );
