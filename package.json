@@ -1,0 +1,64 @@
+{
+  "name": "desaysv-smgc",
+  "displayName": "SMGC",
+  "description": "基于SOA的高效建模工具,支持AP与CP端的SOMEIP建模、代码生成、集成、测试全链路开发的工具工具链",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "desaysv-smgc.opensmgc",
+        "title": "DEYSAY SV SMGC: OpenSMGC"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+          {
+            "id": "smgc",
+            "title": "SMGC",
+            "icon": "media/smgc.svg"
+          }
+        ]
+    },
+    "views": {
+      "smgc": [
+        {
+          "id": "smgc.view",
+          "name": "SMGC Portal"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "smgc.view",
+        "contents": "[$(link-external)基于SOA的高效建模](command:desaysv-smgc.opensmgc)\n[$(gear)通信数据库设计](command:desaysv-smgc.toolA)\n[$(beaker)导入设计](command:desaysv-smgc.toolB)"
+      }
+    ]
+
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.107.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.48.1",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
